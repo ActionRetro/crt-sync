@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>User Guide · CRT Sync Camera</title>
-<meta name="description" content="How to film CRT screens with CRT Sync Camera: Detect, band parking, moiré, camera settings, Apple Log and editing.">
+<meta name="description" content="How to film CRT screens with CRT Sync Camera: Detect, band parking, the pattern filter, lenses, exact frame rates, microphones, Apple Log and editing.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -31,6 +31,7 @@
 <li><a href="#formats">Recording formats</a></li>
 <li><a href="#log">Apple Log</a></li>
 <li><a href="#photos">Photos</a></li>
+<li><a href="#performance">If the iPhone can't keep up</a></li>
 <li><a href="#saving">Saving and recovering videos</a></li>
 <li><a href="#tips">Tips for great CRT footage</a></li>
 </ul>
@@ -57,7 +58,7 @@
 <li><strong>Turn off room flicker.</strong> Some LED and fluorescent lights flicker too. If Detect gives an odd result, try with those lights off.</li>
 <li><strong>If it says "No clear CRT flicker found",</strong> get closer so the screen fills more of the frame, or turn up the CRT's brightness.</li>
 </ul>
-<p>Once you've detected a screen, tapping Detect again asks before recalibrating, so a stray tap doesn't throw away your settings.</p>
+<p>Detect works on both the 1× and 0.5× lenses. Once you've detected a screen, tapping Detect again asks before recalibrating, so a stray tap doesn't throw away your settings.</p>
 
 <h2 id="band">Hiding the band</h2>
 <p>iPhone shutter speeds come in fixed steps, so most CRTs can't be matched exactly. What's left is a thin, slightly tilted line. After Detect, the app holds that line still and parks it just off-screen, so for most shots you won't see it at all.</p>
@@ -74,18 +75,19 @@
 <p>All the settings live in one panel with three tabs:</p>
 <ul>
 <li><strong>CRT:</strong> refresh rate, Sync, the band slider, Presets and Detect.</li>
-<li><strong>Camera:</strong> frame rate, resolution, focus, exposure, white balance and recording format.</li>
-<li><strong>Look:</strong> CRT looks, the moiré reducer and manual adjustments.</li>
+<li><strong>Camera:</strong> frame rate, resolution, focus, exposure, white balance, recording format and microphone.</li>
+<li><strong>Look:</strong> CRT looks, the moiré reducer (including the pattern filter) and manual adjustments.</li>
 </ul>
 <p>Open it from the camera chip in the top bar or the controls button on the CRT card. In landscape, the Hz button opens the CRT tab and the Camera button on the left opens the Camera tab. In landscape the panel sits at the side; in portrait it sits under the preview. The shutter stays on screen, so you can keep shooting with the panel open. Tapping <strong>Detect</strong> closes the panel so detection uses the full-size preview.</p>
 
 <h2 id="moire">Reducing moiré</h2>
 <p>Moiré is the wavy or rainbow pattern you get when the screen's dot or line pattern beats against the camera sensor. Open the panel's <strong>Look</strong> tab and use the <strong>Moiré reducer</strong>:</p>
 <ul>
+<li><strong>Pattern filter</strong> finds the screen's scanlines and dot or stripe mask and removes exactly that pattern. Moiré often only appears later, when your 4K video is scaled down in your editor or on YouTube; with the pattern gone, there's nothing left to turn into moiré. It works best in 4K with the screen filling most of the frame.</li>
 <li><strong>Lens soften</strong> defocuses the lens slightly so the pattern can't form. Tap the screen to focus first, then add a little.</li>
 <li><strong>Color moiré</strong> removes rainbow patterns without softening detail.</li>
 </ul>
-<p>Moving a little closer or farther away, zooming slightly, or tilting the phone a few degrees also helps. Turning up <strong>Sharpness</strong> makes moiré worse.</p>
+<p>Start with the pattern filter, then add lens soften if you still see moiré in the viewfinder. Moving a little closer or farther away, zooming slightly, or tilting the phone a few degrees also helps. Turning up <strong>Sharpness</strong> makes moiré worse.</p>
 
 <h2 id="looks">Looks and adjustments</h2>
 <p>On the panel's <strong>Look</strong> tab you'll find CRT looks (Vivid CRT, Arcade Punch, Warm Glow, Faded VHS, green and amber phosphor and more) and manual brightness, contrast, sharpness, vibrance, warmth, tint and fade. They apply to the preview, video and photos. <strong>Reset</strong> clears them.</p>
@@ -98,7 +100,8 @@
 <li><strong>AE/AF lock:</strong> press and hold on the preview to lock focus and exposure at that point.</li>
 <li><strong>White balance:</strong> Auto, Lock (keeps the current setting) or Kelvin. Locking stops colours shifting as the picture on the CRT changes.</li>
 <li><strong>Frame rate and resolution:</strong> see <a href="#frame-rate">Frame rates and editing</a>.</li>
-<li><strong>Zoom:</strong> tap the zoom pill to switch between 1× and 2×, or drag it sideways for anything in between.</li>
+<li><strong>Zoom and lenses:</strong> tap the zoom pill to switch between 0.5×, 1× and 2×, or drag it sideways for anything in between. 0.5× uses the ultra wide lens, which is handy for showing a whole setup. You can zoom while recording, but not switch between the 0.5× and 1× lenses.</li>
+<li><strong>Microphone:</strong> under Audio, the panel shows which mic is recording, with a level meter. <strong>Automatic</strong> uses a USB-C or wired mic when one is plugged in, and the iPhone's own mic otherwise. Tap it to choose a specific mic. It can't be changed while recording.</li>
 </ul>
 
 <h2 id="frame-rate">Frame rates and editing</h2>
@@ -108,7 +111,8 @@
 <li>60 fps records at <strong>60.15 fps</strong> (one refresh per frame).</li>
 </ul>
 <p>The frame rate chip at the top shows the actual rate. In your editor, put the clip on a timeline at your normal frame rate (for example 29.97 or 30). Most editors conform it automatically: it plays a fraction of a percent faster or slower, which nobody will notice.</p>
-<p>Holding the band at 50 or 60 fps on a CRT faster than 60 Hz needs the camera's high-frame-rate mode, which the app switches to automatically. If it can't, you'll see "Can't hold the band at this frame rate": try 30 fps instead.</p>
+<p>If you'd rather have files at exactly the rate you picked, turn on <strong>Exact frame rate</strong> under Video in the Camera tab. The camera still runs at the CRT's rate to hold the band still, and the app keeps the frame nearest each 24, 25, 30, 50 or 60 fps frame. The file is then exactly that rate and drops straight into your timeline. Now and then a frame is skipped or shown twice, which can make fast pans look slightly uneven, so leave it off for lots of movement.</p>
+<p>Holding the band at 50 or 60 fps on a CRT faster than 60 Hz needs the camera's high-frame-rate mode, which the app switches to automatically. If it can't, you'll see "Can't hold the band at this frame rate". Tap <strong>Set</strong> to go straight to the frame rate setting and try 30 fps. The 0.5× lens can't do this in 4K, so on a CRT faster than 60 Hz, use 30 fps or the 1× lens for 50 or 60 fps.</p>
 
 <h2 id="formats">Recording formats</h2>
 <ul>
@@ -129,6 +133,10 @@
 
 <h2 id="photos">Photos</h2>
 <p>The app opens in <strong>Photo</strong> mode; switch to <strong>Video</strong> to record. Photos use the synced shutter, so they're band-free too, and include your look and adjustments.</p>
+
+<h2 id="performance">If the iPhone can't keep up</h2>
+<p>4K at 60 fps with looks, adjustments or the pattern filter is a lot of work, especially for older iPhones. If your settings are too much, the app says "iPhone can't keep up. Please lower settings." before you record. Tap <strong>Set</strong> to open the frame rate and resolution settings. 30 fps or HD usually fixes it, or turn off the pattern filter and adjustments. If the iPhone gets hot, it slows down to cool off, and the message says so.</p>
+<p>If the iPhone falls behind during a recording, the app skips frames to keep going and tells you. The video is still saved.</p>
 
 <h2 id="saving">Saving and recovering videos</h2>
 <p>Photos and videos are saved to your Photos library with names based on when you took them, such as <code>CRT_20261206_153012.MOV</code>.</p>
